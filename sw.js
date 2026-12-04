@@ -1,10 +1,11 @@
-const CACHE = 'korean-vocab-v8';
+const CACHE = 'korean-vocab-v9';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
   './vocabulary.json',
   './pronunciation.json',
+  './practice.js',
   './icon-180.png',
   './icon-192.png',
   './icon-512.png',
