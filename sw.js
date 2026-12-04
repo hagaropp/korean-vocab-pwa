@@ -1,4 +1,4 @@
-const CACHE = 'korean-vocab-v9';
+const CACHE = 'korean-vocab-v10';
 const CORE = [
   './',
   './index.html',
