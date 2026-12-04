@@ -17,6 +17,7 @@
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="practice.js"></script>
 
   <style>
     :root {
@@ -192,6 +193,60 @@
       display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 16px;
     }
 
+    /* Practice (Beginner 1 class sentences) */
+    .link-btn { background: none; border: none; padding: 4px 0; color: var(--accent); font-size: 14px; font-weight: 600; }
+    .option-group-label.with-links { display: flex; justify-content: space-between; align-items: center; }
+    .week-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .week-chip { border: none; background: var(--bg-elevated); border-radius: 14px; padding: 12px 0; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .week-chip.selected { background: var(--accent); color: #fff; }
+    .week-note { font-size: 13px; color: var(--text2); margin-top: 8px; min-height: 1.3em; }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--bg-elevated); padding: 4px; border-radius: 14px; }
+    .seg-btn { border: none; background: transparent; border-radius: 10px; padding: 10px 0; font-size: 15px; color: var(--text2); }
+    .seg-btn.selected { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+    .type-row { display: flex; align-items: center; gap: 12px; }
+    .type-row .tick { width: 22px; height: 22px; border-radius: 11px; border: 2px solid var(--text2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; }
+    .option-btn.selected .tick { background: var(--accent); border-color: var(--accent); }
+    .type-row .type-name { flex: 1; }
+    .type-row .type-week { font-size: 13px; color: var(--text2); }
+    .option-btn:disabled { opacity: 0.35; }
+    .resume-row { background: var(--accent); color: #fff; margin-bottom: 20px; }
+    .resume-row .lesson-count { color: #ffffffcc; }
+
+    .p-bar { height: 6px; border-radius: 3px; background: var(--bg-elevated); overflow: hidden; margin-bottom: 16px; }
+    .p-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.25s ease; }
+    .p-meta { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.6px; }
+    .p-title { font-size: 19px; font-weight: 700; margin-top: 4px; }
+    .p-en { font-size: 15px; color: var(--text2); margin-top: 2px; }
+    details.p-hint { margin-top: 10px; background: var(--bg-elevated); border-radius: 14px; padding: 10px 14px; font-size: 14px; line-height: 1.5; }
+    details.p-hint summary { cursor: pointer; font-weight: 600; color: var(--accent); list-style: none; }
+    details.p-hint summary::-webkit-details-marker { display: none; }
+    details.p-hint > div { margin-top: 6px; }
+    .p-prompt { text-align: center; margin-top: 16px; padding: 32px 20px; }
+    .p-prompt-text { font-size: 26px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+    .p-prompt-text .tag, .p-review .tag { display: inline-block; font-size: 0.68em; font-weight: 600; background: var(--bg-selected); border-radius: 8px; padding: 2px 8px; vertical-align: 0.15em; }
+    .p-prompt-text .x, .p-review .x { color: var(--red); }
+    .p-prompt-text .o, .p-review .o { color: var(--green); }
+    .p-model { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .p-input {
+      width: 100%; font: inherit; font-size: 20px; padding: 16px; border-radius: 16px; border: 2px solid transparent;
+      background: var(--bg-elevated); color: var(--text); outline: none; -webkit-appearance: none; appearance: none;
+    }
+    .p-input:focus { border-color: var(--accent); }
+    .p-input.right { border-color: var(--green); background: var(--green-tint); }
+    .p-input.wrong { border-color: var(--red); background: var(--red-tint); }
+    .p-feedback { margin-top: 12px; border-radius: 16px; padding: 14px 16px; font-size: 16px; line-height: 1.45; }
+    .p-feedback.right { background: var(--green-tint); font-weight: 700; }
+    .p-feedback.wrong { background: var(--red-tint); }
+    .p-feedback.neutral { background: var(--bg-elevated); }
+    .p-feedback .ans { display: block; font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .p-praise { font-size: 22px; font-weight: 800; color: var(--accent); margin-top: 8px; }
+    .p-score { font-size: 56px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .p-review { margin-top: 28px; display: flex; flex-direction: column; gap: 8px; }
+    .p-review .example-row { display: block; }
+    .p-review .given { font-size: 14px; color: var(--red); text-decoration: line-through; }
+    .p-note { font-size: 13px; color: var(--text2); margin-top: 14px; line-height: 1.45; }
+    @media (prefers-reduced-motion: reduce) { .p-bar i { transition: none; } }
+
     /* Tab bar */
     .tab-bar-wrap {
       position: fixed; left: 0; right: 0; bottom: 0;
@@ -209,6 +264,12 @@
     .tab-brand { font-weight: 700; font-size: 14px; margin-right: auto; }
     .tab-btn { background: transparent; border: none; padding: 6px 14px; border-radius: 12px; font-size: 14px; color: var(--text2); }
     .tab-btn.active { background: var(--bg-selected); color: var(--text); }
+    /* Four tabs don't fit beside the brand on a phone: drop the brand and spread the tabs. */
+    @media (max-width: 480px) {
+      .tab-bar { padding: 6px; gap: 2px; justify-content: space-between; }
+      .tab-brand { display: none; }
+      .tab-btn { flex: 1; padding: 8px 4px; }
+    }
 
     .loading { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text2); }
   </style>
@@ -927,6 +988,337 @@
       );
     }
 
+    /* ---------- Practice: Beginner 1 class sentences (generators live in practice.js) ---------- */
+    const KB1 = window.KB1Practice;
+    const ALL_WEEKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    const GEN_BY_ID = KB1 ? Object.fromEntries(KB1.GENS.map((g) => [g.id, g])) : {};
+
+    function loadPref(key, fallback) {
+      try { const v = localStorage.getItem("kb1p-" + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+    }
+    function savePref(key, value) {
+      try { localStorage.setItem("kb1p-" + key, JSON.stringify(value)); } catch (e) {}
+    }
+    function loadSession() {
+      const s = loadPref("session", null);
+      if (!s || !Array.isArray(s.items) || !s.items.every((x) => GEN_BY_ID[x.gid])) return null;
+      return s;
+    }
+
+    function PracticeSetup({ weeks, off, count, session, onToggleWeek, onWeeks, onCount, onToggleType, onTypes, onStart, onResume }) {
+      const [lastWeek, setLastWeek] = useState(null);
+      const available = new Set(KB1.GENS.filter((g) => g.week === 0 || weeks.has(g.week)).map((g) => g.id));
+      const onCountTypes = KB1.GENS.filter((g) => available.has(g.id) && !off.has(g.id)).length;
+      const ready = weeks.size > 0 && onCountTypes > 0;
+      const canResume = session && session.idx > 0 && session.idx < session.items.length;
+      const note = lastWeek
+        ? "Week " + lastWeek + " · " + KB1.WEEKS[lastWeek]
+        : weeks.size === 10 ? "All 10 weeks selected. Tap a week to turn it off." : weeks.size + " of 10 weeks selected.";
+
+      return (
+        <div>
+          <h1 className="page-title">Practice</h1>
+          <p className="page-subtitle">Beginner 1 class sentences · one question at a time</p>
+
+          {canResume && (
+            <button className="lesson-row resume-row" onClick={onResume}>
+              <span className="lesson-title">Continue where you left off</span>
+              <span className="lesson-count">{session.idx + 1} / {session.items.length} ›</span>
+            </button>
+          )}
+
+          <div className="option-group">
+            <div className="option-group-label with-links">
+              <span>Weeks</span>
+              <span>
+                <button className="link-btn" onClick={() => { setLastWeek(null); onWeeks(ALL_WEEKS); }}>All</button>
+                {" · "}
+                <button className="link-btn" onClick={() => { setLastWeek(null); onWeeks([]); }}>None</button>
+              </span>
+            </div>
+            <div className="week-grid">
+              {ALL_WEEKS.map((w) => (
+                <button
+                  key={w}
+                  className={"week-chip" + (weeks.has(w) ? " selected" : "")}
+                  aria-pressed={weeks.has(w)}
+                  aria-label={"Week " + w}
+                  onClick={() => { setLastWeek(w); onToggleWeek(w); }}>
+                  {w}
+                </button>
+              ))}
+            </div>
+            <div className="week-note">{note}</div>
+          </div>
+
+          <div className="option-group">
+            <div className="option-group-label">Length</div>
+            <div className="seg">
+              {[10, 20, 40].map((n) => (
+                <button key={n} className={"seg-btn" + (count === n ? " selected" : "")} onClick={() => onCount(n)}>
+                  {n} questions
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <button className="btn btn-dark btn-block" disabled={!ready} style={ready ? null : { opacity: 0.4 }} onClick={onStart}>
+            {ready ? "Start" : "Pick a week and an exercise type"}
+          </button>
+
+          <div className="option-group" style={{ marginTop: 32 }}>
+            <div className="option-group-label with-links">
+              <span>Exercise types · {onCountTypes} on</span>
+              <span>
+                <button className="link-btn" onClick={() => onTypes([])}>All</button>
+                {" · "}
+                <button className="link-btn" onClick={() => onTypes(KB1.GENS.map((g) => g.id))}>None</button>
+              </span>
+            </div>
+            {KB1.GENS.map((g) => {
+              const ok = available.has(g.id);
+              const on = ok && !off.has(g.id);
+              return (
+                <button
+                  key={g.id}
+                  className={"option-btn type-row" + (on ? " selected" : "")}
+                  disabled={!ok}
+                  aria-pressed={on}
+                  onClick={() => onToggleType(g.id)}>
+                  <span className="tick" aria-hidden="true">{on ? "✓" : ""}</span>
+                  <span className="type-name">{KB1.GEN_LABEL[g.id]}</span>
+                  <span className="type-week">{g.week ? "W" + g.week : "any"}</span>
+                </button>
+              );
+            })}
+            <p className="p-note">
+              Types from weeks you haven't selected are greyed out. Type answers with a Korean keyboard;
+              spaces and end punctuation don't count.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    function PracticeQuestion({ session, onRecord, onNext, onQuit }) {
+      const { items, idx, res } = session;
+      const { gid, it } = items[idx];
+      const g = GEN_BY_ID[gid];
+      const r = res[idx];
+      const total = items.length;
+      const isLast = idx + 1 >= total;
+      const [draft, setDraft] = useState(r && r.given ? r.given : "");
+      const inputRef = React.useRef(null);
+      const nextRef = React.useRef(null);
+
+      // Keep the keyboard up between typed questions; move focus to Next after a multiple-choice pick.
+      useEffect(() => {
+        if (inputRef.current) inputRef.current.focus({ preventScroll: true });
+        else if (r && nextRef.current) nextRef.current.focus({ preventScroll: true });
+      }, [r]);
+
+      function submitTyped(e) {
+        e.preventDefault();
+        if (r) { onNext(); return; }
+        if (!draft.trim()) return;
+        onRecord({ ok: KB1.isRight(it, draft), given: draft.trim() });
+      }
+
+      function submitReveal(e) {
+        e.preventDefault();
+        onRecord({ revealed: true, given: draft.trim() });
+      }
+
+      let answerArea;
+      if (it.mc) {
+        answerArea = (
+          <div>
+            <div className="quiz-options">
+              {it.mc.options.map((option) => {
+                let cls = "quiz-option";
+                if (r && option === it.mc.correct) cls += " correct";
+                else if (r && option === r.given) cls += " wrong";
+                return (
+                  <button key={option} className={cls} disabled={!!r}
+                    onClick={() => onRecord({ ok: option === it.mc.correct, given: option })}>
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
+            {r && <button ref={nextRef} className="btn btn-dark btn-block" onClick={onNext}>{isLast ? "See results" : "Next"}</button>}
+          </div>
+        );
+      } else if (it.self) {
+        answerArea = !r ? (
+          <form onSubmit={submitReveal}>
+            <input ref={inputRef} className="p-input" lang="ko" value={draft} onChange={(e) => setDraft(e.target.value)}
+              autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="go"
+              placeholder="Write it in Korean (optional)" />
+            <button className="btn btn-dark btn-block" type="submit">Show answer</button>
+          </form>
+        ) : (
+          <div>
+            {r.given && <div className="p-feedback neutral">You wrote<span className="ans" lang="ko">{r.given}</span></div>}
+            <p className="p-note center-text">Compare with the model answer. Did you get it?</p>
+            <div className="action-row">
+              <button className="btn btn-red" onClick={() => { onRecord({ ...r, ok: false }); onNext(); }}>Missed it</button>
+              <button className="btn btn-green" onClick={() => { onRecord({ ...r, ok: true }); onNext(); }}>Got it</button>
+            </div>
+          </div>
+        );
+      } else {
+        answerArea = (
+          <form onSubmit={submitTyped}>
+            <input ref={inputRef} className={"p-input" + (r ? (r.ok ? " right" : " wrong") : "")} lang="ko"
+              value={draft} onChange={(e) => setDraft(e.target.value)} readOnly={!!r}
+              autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+              enterKeyHint={r ? "next" : "done"} placeholder="Type your answer" aria-label="Your answer" />
+            {r && r.ok && <div className="p-feedback right">○ 맞아요! Correct{r.override ? " (counted by you)" : ""}</div>}
+            {r && !r.ok && (
+              <div className="p-feedback wrong">
+                ✗ Not quite. The answer is<span className="ans" lang="ko">{it.show}</span>
+                <button type="button" className="link-btn" onClick={() => onRecord({ ...r, ok: true, override: true })}>
+                  I was right, count it
+                </button>
+              </div>
+            )}
+            <button className="btn btn-dark btn-block" type="submit">{r ? (isLast ? "See results" : "Next") : "Check"}</button>
+          </form>
+        );
+      }
+
+      return (
+        <div>
+          <div className="row-between">
+            <button className="back-link" onClick={onQuit}>‹ Setup</button>
+            <span className="progress-label">{idx + 1} / {total}</span>
+          </div>
+          <div className="p-bar"><i style={{ width: Math.round((100 * idx) / total) + "%" }} /></div>
+          <div className="p-meta">{g.week ? "Week " + g.week + " · " : ""}{KB1.GEN_LABEL[gid]}</div>
+          <div className="p-title" lang="ko">{g.title}</div>
+          <div className="p-en">{g.en}</div>
+          {g.pattern && (
+            <details className="p-hint">
+              <summary>Pattern hint</summary>
+              <div lang="ko" dangerouslySetInnerHTML={{ __html: g.pattern }} />
+            </details>
+          )}
+          <div className="quiz-prompt p-prompt">
+            <div className="p-prompt-text" lang="ko" dangerouslySetInnerHTML={{ __html: it.prompt }} />
+            {it.self && r && r.revealed && <div className="p-model" lang="ko">{it.show}</div>}
+          </div>
+          {answerArea}
+        </div>
+      );
+    }
+
+    function PracticeResults({ session, onRetry, onAgain, onSetup }) {
+      const { items, res } = session;
+      const total = items.length;
+      const right = res.filter((r) => r && r.ok).length;
+      const pct = Math.round((100 * right) / total);
+      const missed = items.map((x, i) => ({ ...x, r: res[i] })).filter((x) => !x.r || !x.r.ok);
+      const praise = pct === 100 ? "참 잘했어요!" : pct >= 80 ? "잘했어요!" : pct >= 50 ? "좋아요! Keep going" : "다시 해 봐요!";
+      return (
+        <div>
+          <div className="center-text">
+            <div className="p-praise" lang="ko">{praise}</div>
+            <div className="p-score">{right} / {total}</div>
+            <div className="result-body">{pct}% correct</div>
+          </div>
+          {missed.length > 0 && (
+            <button className="btn btn-dark btn-block" onClick={() => onRetry(missed.map(({ gid, it }) => ({ gid, it })))}>
+              Practice the {missed.length} I missed
+            </button>
+          )}
+          <button className={"btn btn-block " + (missed.length ? "btn-soft" : "btn-dark")}
+            style={missed.length ? { background: "var(--bg-elevated)" } : null} onClick={onAgain}>
+            New set
+          </button>
+          <button className="result-back" style={{ display: "block", margin: "16px auto 0" }} onClick={onSetup}>Change settings</button>
+          {missed.length > 0 && (
+            <div className="p-review">
+              <div className="option-group-label">To review</div>
+              {missed.map((x, i) => (
+                <div className="example-row" key={i}>
+                  <div className="example-note" lang="ko" dangerouslySetInnerHTML={{ __html: x.it.prompt }} />
+                  <div className="example-hangul" lang="ko">{x.it.show}</div>
+                  {x.r && x.r.given && !x.it.self && <div className="given" lang="ko">{x.r.given}</div>}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function PracticeScreen() {
+      const [weeks, setWeeks] = useState(() => new Set(loadPref("weeks", ALL_WEEKS)));
+      const [off, setOff] = useState(() => new Set(loadPref("off", [])));
+      const [count, setCount] = useState(() => loadPref("count", 20));
+      const [session, setSession] = useState(loadSession);
+
+      useEffect(() => savePref("weeks", [...weeks]), [weeks]);
+      useEffect(() => savePref("off", [...off]), [off]);
+      useEffect(() => savePref("count", count), [count]);
+      useEffect(() => savePref("session", session), [session]);
+
+      if (!KB1) return <div className="loading">Practice questions failed to load.</div>;
+
+      function start(items) {
+        setSession({ items, idx: 0, res: [], started: true });
+        window.scrollTo(0, 0);
+      }
+      function newSet() {
+        start(KB1.buildItems(weeks, off, count, Math.floor(Math.random() * 1e9)));
+      }
+      function record(r) {
+        setSession((s) => { const res = s.res.slice(); res[s.idx] = r; return { ...s, res }; });
+      }
+      function next() {
+        setSession((s) => ({ ...s, idx: s.idx + 1 }));
+        window.scrollTo(0, 0);
+      }
+      function toggleIn(setter, value) {
+        setter((prev) => { const n = new Set(prev); n.has(value) ? n.delete(value) : n.add(value); return n; });
+      }
+
+      if (session && session.started && session.idx < session.items.length) {
+        return (
+          <PracticeQuestion
+            key={session.idx + "-" + session.items.length}
+            session={session}
+            onRecord={record}
+            onNext={next}
+            onQuit={() => setSession({ ...session, started: false })}
+          />
+        );
+      }
+      if (session && session.idx >= session.items.length) {
+        return (
+          <PracticeResults
+            session={session}
+            onRetry={(items) => start(KB1.shuffle(items))}
+            onAgain={newSet}
+            onSetup={() => setSession(null)}
+          />
+        );
+      }
+      return (
+        <PracticeSetup
+          weeks={weeks} off={off} count={count} session={session}
+          onToggleWeek={(w) => toggleIn(setWeeks, w)}
+          onWeeks={(list) => setWeeks(new Set(list))}
+          onCount={setCount}
+          onToggleType={(id) => toggleIn(setOff, id)}
+          onTypes={(list) => setOff(new Set(list))}
+          onStart={newSet}
+          onResume={() => setSession({ ...session, started: true })}
+        />
+      );
+    }
+
     function App() {
       const [vocab, setVocab] = useState(null);
       const [pronunciation, setPronunciation] = useState(null);
@@ -958,12 +1350,14 @@
             {tab === "learn" && <LearnScreen lessons={vocab.lessons} allWords={allWords} />}
             {tab === "games" && <GamesScreen lessons={vocab.lessons} allWords={allWords} />}
             {tab === "pronunciation" && <PronunciationScreen rules={pronunciation.rules} />}
+            {tab === "practice" && <PracticeScreen />}
           </div>
           <div className="tab-bar-wrap">
             <div className="tab-bar">
               <span className="tab-brand">한국어 Vocab</span>
               <button className={"tab-btn" + (tab === "learn" ? " active" : "")} onClick={() => setTab("learn")}>Learn</button>
               <button className={"tab-btn" + (tab === "games" ? " active" : "")} onClick={() => setTab("games")}>Games</button>
+              <button className={"tab-btn" + (tab === "practice" ? " active" : "")} onClick={() => setTab("practice")}>Practice</button>
               <button className={"tab-btn" + (tab === "pronunciation" ? " active" : "")} onClick={() => setTab("pronunciation")}>Sounds</button>
             </div>
           </div>
